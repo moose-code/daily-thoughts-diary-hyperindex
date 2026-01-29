@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: daily-thoughts-diary-indexer
+description: Daily Thoughts Diary Indexer - indexes diary entries, rewards, and premium status
+contracts:
+  - name: Diary
+    handler: src/EventHandlers.ts
+    events:
+      - event: "DiaryUpdated(address indexed user, string cid, uint256 timestamp)"
+      - event: "OwnershipTransferred(address indexed previousOwner, address indexed newOwner)"
+      - event: "PremiumStatusChanged(address indexed user, bool isPremium)"
+      - event: "RewardIssued(address indexed user, uint256 amount)"
+chains:
+  - id: 84532 # Base Sepolia
+    start_block: 35877739
+    contracts:
+      - name: Diary
+        address: 0xDEF0E3092589A4Ba2402a1F6d70CBcF239A33bE5
+address_format: lowercase

@@ -1,0 +1,32 @@
+type DiaryUpdated {
+  id: String!
+  block_number: BigInt!
+  timestamp: BigInt!
+  user: String!
+  cid: String!
+  eventTimestamp: BigInt!
+}
+
+type OwnershipTransferred {
+  id: String!
+  block_number: BigInt!
+  timestamp: BigInt!
+  previousOwner: String!
+  newOwner: String!
+}
+
+type PremiumStatusChanged {
+  id: String!
+  block_number: BigInt!
+  timestamp: BigInt!
+  user: String!
+  isPremium: Boolean!
+}
+
+type RewardIssued {
+  id: String!
+  block_number: BigInt!
+  timestamp: BigInt!
+  user: String!
+  amount: BigInt!
+}
